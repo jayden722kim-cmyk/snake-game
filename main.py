@@ -4,13 +4,17 @@ import random
 
 COLS = 30 # 가로 셀 개수                 # Cell vs Pixel
 ROWS = 20 # 세로 셀 개수.              
-CELL_SIZE = 20 # 셀 가로, 세로 크기
+CELL_SIZE = 16 # 셀 가로, 세로 크기
 
 pygame.init() # pygame 프로그램에선 반드시 먼저 시랭해줘야 하는 코드
 
 screen = pygame.display.set_mode((COLS * CELL_SIZE, ROWS * CELL_SIZE))
 pygame.display.set_caption("도윤이 미니게임")
 clock = pygame.time.Clock() # while 루프의 실랭 속도를 조절하는 객채
+
+# load image
+ground_image = pygame.image.load("snake-tutorial-assets/cells/ground.png").convert_alpha()
+ground_image =pygame.transform.scale(ground_image, (16,16))
 
 BLACK = (0, 0, 0) # (R,G,B)
 LAVENDER = (220, 208, 255)
@@ -72,6 +76,12 @@ while True:
 
     # 3. draw screen
     screen.fill((90, 90, 90))
+    
+    for i in range(ROWS) :
+        for j in range(COLS) :
+            rect = ground_image.get_rect(topleft = (j * CELL_SIZE, i * CELL_SIZE))
+            screen.blit(ground_image, rect)
+    
     for x, y in snake :
         pygame.draw.rect(screen, PURPLE, (x * CELL_SIZE , y * CELL_SIZE, CELL_SIZE, CELL_SIZE)) #(x 좌표,y 좌표, 가로길이, 세로길이)  
        
@@ -79,7 +89,7 @@ while True:
     
      
     text = font.render(f"score : {int(score)}", True, RED)
-    text_rect = text.get_rect(topleft = (460,4))
+    text_rect = text.get_rect(topleft = (460,4)) #
     screen.blit(text,text_rect)
     
     score += 0.2
